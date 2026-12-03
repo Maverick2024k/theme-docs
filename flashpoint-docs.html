@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashpoint theme documentation</title>
+<style>
+  :root { --bg:#fff; --fg:#111; --muted:#5c5c5c; --line:#d8d6d1; --soft:#f1efea; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111; --fg:#f4f3ef; --muted:#a8a8a8; --line:#3a3a3a; --soft:#1b1b1b; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 system-ui, sans-serif; }
+  .wrap { max-width:46rem; margin:0 auto; padding:2.5rem 1rem 5rem; }
+  h1 { font-size:2.25rem; font-weight:400; letter-spacing:.02em; margin:0 0 .5rem; }
+  h2 { font-size:1.5rem; font-weight:500; margin:3rem 0 .75rem; padding-top:1.5rem; border-top:1px solid var(--line); }
+  h3 { font-size:1.125rem; margin:1.75rem 0 .5rem; }
+  p, li { max-width:42rem; }
+  code { background:var(--soft); padding:.1em .35em; border-radius:3px; font-size:.9em; }
+  pre { background:var(--soft); padding:1rem; overflow-x:auto; border-radius:4px; }
+  table { border-collapse:collapse; width:100%; font-size:.95rem; }
+  th, td { text-align:left; padding:.5rem .6rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  nav ul { columns:2; padding-left:1.1rem; }
+  .muted { color:var(--muted); }
+  a { color:inherit; }
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>Flashpoint theme documentation</h1>
+<p class="muted">Version 0.1.0. Flashpoint is an Online Store 2.0 theme for limited-run and drop-based stores: streetwear, footwear, accessories and anything sold in numbered editions.</p>
+
+<nav aria-label="Contents">
+<ul>
+  <li><a href="#start">Getting started</a></li>
+  <li><a href="#editions">Numbered editions</a></li>
+  <li><a href="#hero">Edition hero</a></li>
+  <li><a href="#style">Colors, typeface and style</a></li>
+  <li><a href="#torn">Torn paper layer</a></li>
+  <li><a href="#home">Home page sections</a></li>
+  <li><a href="#drops">Drop timers and sale banner</a></li>
+  <li><a href="#product">Product pages</a></li>
+  <li><a href="#collections">Collections, ledger view and search</a></li>
+  <li><a href="#cart">Quick buy and cart drawer</a></li>
+  <li><a href="#stock">Stock bars</a></li>
+  <li><a href="#speed">Speed and accessibility</a></li>
+  <li><a href="#apps">Apps and custom Liquid</a></li>
+  <li><a href="#support">Support</a></li>
+</ul>
+</nav>
+
+<h2 id="start">Getting started</h2>
+<ol>
+  <li>In your Shopify admin, go to <strong>Online Store</strong> &gt; <strong>Themes</strong>, add Flashpoint to your library and select <strong>Customize</strong>.</li>
+  <li>Open <strong>Theme settings</strong> to set colors, typeface, corners and borders.</li>
+  <li>Build the home page by adding the sections described below. Replace the sample text with your own.</li>
+  <li>Create your navigation under <strong>Content</strong> &gt; <strong>Menus</strong>, then choose it in the Header and Footer sections.</li>
+  <li>Optional: add the <code>edition_size</code> metafield to your products (see Numbered editions).</li>
+</ol>
+
+<h2 id="editions">Numbered editions</h2>
+<p>Flashpoint is built around one idea: every release is a numbered edition, and the store keeps a record of past editions. Several parts of the theme use it: the edition hero, the numbered product cards, the edition meter and the Drop archive.</p>
+
+<h3>Edition meter</h3>
+<p>The edition meter shows how much of a numbered run is left, for example &ldquo;58 of 200 left&rdquo;, with a segmented bar. It appears on product cards and on the product page. It uses real inventory, so it shows only when both of these are true:</p>
+<ol>
+  <li>The product has a metafield with the namespace and key <code>custom.edition_size</code>, type <strong>Integer</strong>, set to the size of the run (for example <code>200</code>). Create it under <strong>Settings</strong> &gt; <strong>Custom data</strong> &gt; <strong>Products</strong>.</li>
+  <li>Shopify tracks inventory for at least one variant of the product.</li>
+</ol>
+<p>When stock reaches zero, the meter reads &ldquo;All 200 gone&rdquo;. If the metafield is missing or inventory is not tracked, the meter is hidden. It never shows invented numbers.</p>
+
+<h3>Lot numbers and sold-out stamps</h3>
+<p>Product cards in a grid carry an automatic lot number (No. 01, No. 02 and so on) based on their position. Products that are out of stock get a <strong>Sold out</strong> stamp over the photo and a muted look, so past editions stay visible as a record.</p>
+
+<h2 id="hero">Edition hero</h2>
+<p>The <strong>Hero</strong> section has two layouts, chosen with the <strong>Layout</strong> setting.</p>
+<h3>Edition number (default)</h3>
+<p>A very large edition number, such as <code>004</code>, with your photo showing through the digits. Settings:</p>
+<table>
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr><td>Image</td><td>The photo shown through the number. Choose a bright, high-contrast product photo with a simple background, framed tight on the product. Without an image the number is filled with the accent color.</td></tr>
+  <tr><td>Photo position in number</td><td>Moves the photo up or down behind the digits.</td></tr>
+  <tr><td>Edition number</td><td>The number shown. Keep it to 2 to 4 characters.</td></tr>
+  <tr><td>Lot tag, Side label</td><td>Small tag at the top left and the line of text at the top right.</td></tr>
+  <tr><td>Heading, Highlighted words</td><td>The heading, and the part of it shown on a color block.</td></tr>
+  <tr><td>Text, buttons</td><td>Supporting text and up to two buttons.</td></tr>
+  <tr><td>Serial plate label and text</td><td>The small slip showing, for example, &ldquo;Edition / 200 pieces&rdquo;. Empty the text to hide it.</td></tr>
+  <tr><td>Rubber stamp text</td><td>A crooked ink stamp over the number. It shows only when the torn paper layer is on. Empty it to hide it.</td></tr>
+</table>
+<h3>Split</h3>
+<p>Text beside a framed photo with a side rail and a sticker. Use it when you want a large, readable product photo in the hero.</p>
+
+<h2 id="style">Colors, typeface and style</h2>
+<h3>Color schemes</h3>
+<p>Flashpoint has four color schemes, each with background, text, accent, button and border colors. Every section has a <strong>Color scheme</strong> setting. By default scheme 1 is a midnight navy page, scheme 2 is a light silver page, scheme 3 is a bold cobalt band and scheme 4 is an alternate dark. Edit them under <strong>Theme settings</strong> &gt; <strong>Colors</strong>.</p>
+<h3>Typography</h3>
+<ul>
+  <li><strong>Use the Flashpoint Notch typeface</strong> (on by default): a custom chamfered, caps-only display face with a split-flap number style, bundled with the theme. Turn it off to use any font from the Shopify font library for headings.</li>
+  <li><strong>Body font:</strong> any font from the Shopify font library.</li>
+  <li><strong>Heading case, Heading letter spacing, Slant headings:</strong> fine tune the heading style.</li>
+</ul>
+<h3>Layout and shape</h3>
+<p>Page width, section spacing, corner radius, button shape (square, rounded or pill) and border thickness are under <strong>Layout</strong>. Flashpoint defaults to hard square corners and thick borders.</p>
+<h3>Product cards</h3>
+<p>Choose the image ratio, whether to show the vendor, a second image on hover, the rating, the quick buy button and the low stock bar.</p>
+
+<h2 id="torn">Torn paper layer</h2>
+<p>Flashpoint has an optional print-shop look: section edges look torn from photocopy paper with a rim and a hard shadow, the serial plate is a taped paper slip, lot labels are scraps of paper, and stamps have uneven ink. Under <strong>Theme settings</strong> &gt; <strong>Typography</strong>:</p>
+<ul>
+  <li><strong>Torn paper edges and ticket stubs:</strong> turns the torn edges, slips, tape, stamps and registration marks on or off.</li>
+  <li><strong>Paper grain texture:</strong> a faint paper grain on torn surfaces.</li>
+</ul>
+<p>The effects are drawn with CSS and inline graphics, so they add no image files. They also respect <em>reduce motion</em> settings. Turn them off for clean, straight edges.</p>
+
+<h2 id="home">Home page sections</h2>
+<table>
+  <tr><th>Section</th><th>Use</th></tr>
+  <tr><td>Announcement bar</td><td>Short messages above the header. Add several to rotate.</td></tr>
+  <tr><td>Hero</td><td>Edition number hero or split hero.</td></tr>
+  <tr><td>Marquee</td><td>A scrolling line of short highlights. Set the scroll duration.</td></tr>
+  <tr><td>Drop countdown</td><td>A full-width launch timer strip with large ticking numbers.</td></tr>
+  <tr><td>Featured products</td><td>Products from a collection, with a view all link.</td></tr>
+  <tr><td>Sale banner</td><td>A sale timer with a tap-to-copy discount code.</td></tr>
+  <tr><td>Bento grid</td><td>Image and text tiles in four sizes (small, wide, tall, large). Add a photo, badge, heading, text and link to each tile.</td></tr>
+  <tr><td>Drop archive</td><td>A ledger of past editions. Each row has a number, name, detail, result (for example &ldquo;Sold out in 6 min&rdquo;) and an optional link. Text only.</td></tr>
+  <tr><td>Featured collections</td><td>Up to six category cards. Add a Collection item per card and choose the collection. The card uses the collection&rsquo;s image from your admin.</td></tr>
+  <tr><td>Testimonials, FAQ, Comparison table, Trust bar, Tech specs</td><td>Proof and detail. The Comparison table has two column labels and rows you tick for each side.</td></tr>
+  <tr><td>Image with text, Rich text, Newsletter, Featured product, Custom Liquid</td><td>General content.</td></tr>
+</table>
+
+<h2 id="drops">Drop timers and sale banner</h2>
+<ul>
+  <li><strong>Drop countdown section:</strong> set <strong>Launch date and time</strong> in the format <code>2027-01-15T18:00:00+00:00</code> (the last part is the time zone offset from UTC). Before launch it shows days, hours, minutes and seconds. After launch it shows your &ldquo;after launch&rdquo; text and button.</li>
+  <li><strong>Product drop timer:</strong> tag a product with <code>drop:2027-01-15T18:00:00+00:00</code>. The product page shows a countdown and cards show a <strong>Dropping soon</strong> badge. This is a display only, so also keep the product unavailable or scheduled in Shopify until the drop.</li>
+  <li><strong>Sale banner:</strong> shows a sale timer and a discount code that shoppers can tap to copy. End the sale in Shopify as well, because the timer is only a display.</li>
+</ul>
+<p>Flashpoint does not show fake urgency. There are no pretend reservation timers or invented stock numbers.</p>
+
+<h2 id="product">Product pages</h2>
+<p>The product page is built from blocks you can reorder: vendor, heading, price, rating, description, <strong>Stock bar</strong>, <strong>Drop timer</strong>, <strong>Size guide</strong>, trust badge, variant picker, quantity selector, buy buttons, pickup availability, payment installments, collapsible rows and custom Liquid. App blocks are supported.</p>
+<ul>
+  <li>The photo reel numbers each shot, and the price area becomes a spec plate with the edition meter beneath it.</li>
+  <li><strong>Enable sticky product details</strong> and <strong>Show add to cart bar while scrolling</strong> are in the section settings.</li>
+  <li><strong>Size guide:</strong> choose a page in the block. It opens in a drawer from the product page.</li>
+  <li>Related products appear in the <strong>Product recommendations</strong> section.</li>
+</ul>
+
+<h2 id="collections">Collections, ledger view and search</h2>
+<ul>
+  <li>Collection pages have filtering and sorting from your Shopify Search &amp; Discovery settings.</li>
+  <li><strong>Grid / Ledger toggle:</strong> shoppers can switch the collection between the product grid and a ledger, a numbered list of rows with a small photo, name, price and edition meter. Their choice is remembered in their browser.</li>
+  <li>Search suggests products as shoppers type and shows full results on the search page.</li>
+</ul>
+
+<h2 id="cart">Quick buy and cart drawer</h2>
+<ul>
+  <li>Product cards show a <strong>Quick buy</strong> button that opens a drawer where shoppers pick options and add to cart without leaving the page. Turn it off under <strong>Theme settings</strong> &gt; <strong>Product cards</strong>.</li>
+  <li>After adding, a cart drawer opens with quantity controls and a checkout button. The header cart icon opens the same drawer.</li>
+  <li>In the <strong>Cart drawer</strong> section you can set a free shipping threshold in your store currency. A progress bar shows how close the cart is. It shows only when the cart currency matches your store currency.</li>
+</ul>
+
+<h2 id="stock">Stock bars</h2>
+<p>Stock bars show real inventory, so they appear only for variants whose inventory Shopify tracks.</p>
+<ul>
+  <li><strong>Product page:</strong> add the <strong>Stock bar</strong> block and choose when it appears (for example, 20 or fewer left) and the starting stock that sets how full the bar looks.</li>
+  <li><strong>Product cards:</strong> turn on the low stock bar in the Product cards settings.</li>
+  <li>The product page bar refreshes stock periodically while the page is open and visible. You can turn this off in the block.</li>
+</ul>
+<p>The stock bar and the edition meter are separate. Use the stock bar for any product and the edition meter for numbered runs.</p>
+
+<h2 id="speed">Speed and accessibility</h2>
+<ul>
+  <li>Native browser features are used instead of heavy libraries, and scripts load after the page.</li>
+  <li>Below-the-fold sections render only when they are near the screen, and images reserve their space so the page does not jump.</li>
+  <li>The bundled typeface is a small file (about 9 KB) and loads with a preload.</li>
+  <li>Drawers use native dialogs with keyboard and screen reader support, and countdowns are marked as timers without announcing every second.</li>
+  <li>Colors are set for strong contrast by default. If you change color schemes, check the contrast of text on its background.</li>
+</ul>
+
+<h2 id="apps">Apps and custom Liquid</h2>
+<p>Product and Featured product sections accept app blocks. The <strong>Custom Liquid</strong> section and block let you add your own snippets.</p>
+
+<h2 id="support">Support</h2>
+<p>Email <a href="mailto:yourthemes.support@gmail.com">yourthemes.support@gmail.com</a> with your store address and a screenshot. We reply within two business days.</p>
+</main>
+</body>
+</html>
